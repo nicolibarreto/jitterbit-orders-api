@@ -4,7 +4,7 @@ const { initializeDatabase } = require("./database/sqlite");
 // Porta HTTP da API (padrão 3000).
 const PORT = process.env.PORT || 3000;
 
-// Inicializa a API somente após banco SQL estar pronto.
+// Inicialização da API somente após banco SQL estar pronto.
 async function start() {
   try {
     await initializeDatabase();

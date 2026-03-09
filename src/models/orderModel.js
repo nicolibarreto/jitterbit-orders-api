@@ -1,6 +1,5 @@
 ﻿const { run, get, all } = require("../database/sqlite");
 
-// Padronização de resposta do modelo no formato exigido pelo desafio.
 function mapOrderRow(orderRow, itemRows) {
   return {
     orderId: orderRow.orderId,
@@ -32,25 +31,6 @@ async function findByOrderId(orderId) {
   return mapOrderRow(orderRow, itemRows);
 }
 
-async function listAll() {
-  const orderRows = await all(
-    "SELECT orderId, value, creationDate FROM Orders ORDER BY creationDate DESC"
-  );
-
-  const orders = [];
-  for (const order of orderRows) {
-    const itemRows = await all(
-      "SELECT productId, quantity, price FROM Items WHERE orderId = ? ORDER BY id ASC",
-      [order.orderId]
-    );
-
-    orders.push(mapOrderRow(order, itemRows));
-  }
-
-  return orders;
-}
-
-// Criação do pedido e itens no mesmo bloco.
 async function createOrder(orderData) {
   await run("BEGIN TRANSACTION");
 
@@ -75,7 +55,6 @@ async function createOrder(orderData) {
   }
 }
 
-// Atualiza pedido e substitui itens no mesmo bloco.
 async function updateOrder(orderId, orderData) {
   await run("BEGIN TRANSACTION");
 
@@ -121,7 +100,6 @@ async function deleteOrder(orderId) {
 module.exports = {
   createOrder,
   findByOrderId,
-  listAll,
   updateOrder,
   deleteOrder,
 };
