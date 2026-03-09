@@ -1,6 +1,6 @@
 ﻿const { run, get, all } = require("../database/sqlite");
 
-// Padroniza a resposta do modelo no formato exigido pelo desafio.
+// Padronização de resposta do modelo no formato exigido pelo desafio.
 function mapOrderRow(orderRow, itemRows) {
   return {
     orderId: orderRow.orderId,
@@ -50,7 +50,7 @@ async function listAll() {
   return orders;
 }
 
-// Cria pedido e itens no mesmo bloco transacional.
+// Criação do pedido e itens no mesmo bloco.
 async function createOrder(orderData) {
   await run("BEGIN TRANSACTION");
 
@@ -75,7 +75,7 @@ async function createOrder(orderData) {
   }
 }
 
-// Atualiza pedido e substitui itens no mesmo bloco transacional.
+// Atualiza pedido e substitui itens no mesmo bloco.
 async function updateOrder(orderId, orderData) {
   await run("BEGIN TRANSACTION");
 

@@ -2,7 +2,7 @@
 const router = express.Router();
 const orderController = require("../controllers/orderController");
 
-// Cria pedido com payload no formato de entrada do desafio.
+// Cria pedido com payload no formato de entrada.
 router.post("/", orderController.createOrder);
 // Busca um pedido específico pelo orderId (param :id).
 router.get("/:id", orderController.getOrder);
